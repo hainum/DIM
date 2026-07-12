@@ -80,6 +80,9 @@ These are enforced by eslint ([eslint.config.js](eslint.config.js)) — match th
 ### Localization
 Never hand-edit `src/locale/en.json`. Add English strings to [config/i18n.json](config/i18n.json), reference them with `t('KEY')`, then run `pnpm i18n` and commit the regenerated `en.json`. Keys built dynamically must be listed in a `// t('Some.Key')` comment so the scanner keeps them.
 
+### MCP bridge (AI agents)
+A dev-only MCP server (`mcp-server/`) lets AI agents drive a live DIM session; the DIM-side WebSocket client is `src/app/mcp/`, gated behind `$featureFlags.mcpBridge` (dev builds only) and modeled on `src/app/stream-deck/`. Setup, tools, and security model are in [docs/MCP.md](docs/MCP.md).
+
 ## Performance notes
 
 Historical performance analysis of loadout apply / item moves (bottleneck catalog, benchmark history, remaining opportunities) lives in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
