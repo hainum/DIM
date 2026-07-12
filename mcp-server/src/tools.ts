@@ -181,7 +181,7 @@ export function registerTools(server: McpServer, bridge: DimBridge): void {
     'list_loadouts',
     {
       title: 'List loadouts',
-      description: `List saved DIM loadouts, optionally filtered by class. ${READ_NOTE} ${CLASS_TYPE_NOTE}`,
+      description: `List saved DIM loadouts as compact summaries (id, name, class, notes, item/mod counts) — mods, parameters, and item detail are omitted to keep large lists small. Use get_loadout to fetch one loadout's full round-trippable JSON (needed to edit and re-save it). ${READ_NOTE} ${CLASS_TYPE_NOTE}`,
       inputSchema: {
         classType: z
           .number()
@@ -193,6 +193,18 @@ export function registerTools(server: McpServer, bridge: DimBridge): void {
       },
     },
     async (args) => callBridge(bridge, 'listLoadouts', args, 10000),
+  );
+
+  server.registerTool(
+    'get_loadout',
+    {
+      title: 'Get loadout',
+      description: `Get one saved DIM loadout's full round-trippable JSON (items, mods, parameters, socket overrides) by id. Use this to inspect the full build, or to edit it and pass the result to save_loadout. Find the id with list_loadouts. ${READ_NOTE}`,
+      inputSchema: {
+        loadoutId: z.string().describe('Loadout id, from list_loadouts.'),
+      },
+    },
+    async (args) => callBridge(bridge, 'getLoadout', args, 10000),
   );
 
   server.registerTool(

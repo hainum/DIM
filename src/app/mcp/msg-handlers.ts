@@ -39,6 +39,7 @@ import {
   serializeItemBrief,
   serializeItemDetails,
   serializeLoadout,
+  serializeLoadoutSummary,
   serializeStore,
 } from './serializers';
 
@@ -232,7 +233,19 @@ function listLoadoutsHandler(
         isClassCompatible(payload.classType!, loadout.classType),
       );
     }
-    return { loadouts: loadouts.map((loadout) => serializeLoadout(loadout)) };
+    return { loadouts: loadouts.map((loadout) => serializeLoadoutSummary(loadout)) };
+  };
+}
+
+function getLoadoutHandler(
+  payload: McpBridgeActions['getLoadout']['payload'],
+): ThunkResult<McpBridgeActions['getLoadout']['result']> {
+  return async (_dispatch, getState) => {
+    const loadout = loadoutsSelector(getState()).find((l) => l.id === payload.loadoutId);
+    if (!loadout) {
+      throw new Error(`Loadout ${payload.loadoutId} not found`);
+    }
+    return { loadout: serializeLoadout(loadout) };
   };
 }
 
@@ -392,6 +405,7 @@ const handlers: {
   pullFromPostmaster: pullFromPostmasterHandler,
   equipMaxPower: equipMaxPowerHandler,
   listLoadouts: listLoadoutsHandler,
+  getLoadout: getLoadoutHandler,
   applyLoadout: applyLoadoutHandler,
   analyzeLoadout: analyzeLoadoutHandler,
   saveLoadout: saveLoadoutHandler,

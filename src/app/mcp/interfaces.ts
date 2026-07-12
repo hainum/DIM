@@ -101,6 +101,24 @@ export interface McpLoadout {
   [key: string]: unknown;
 }
 
+/**
+ * Compact loadout summary for `listLoadouts` — omits mods/parameters/items so a
+ * list of many loadouts stays small. Fetch the full round-trippable loadout
+ * (needed to edit and re-save) with `getLoadout`.
+ */
+export interface McpLoadoutSummary {
+  id: string;
+  name: string;
+  classType: number;
+  notes: string | undefined;
+  /** Total items in the loadout. */
+  itemCount: number;
+  /** How many of those items are equipped. */
+  equippedCount: number;
+  /** Number of loadout mods configured in the parameters. */
+  modCount: number;
+}
+
 export interface McpLoadoutFinding {
   /** Stable machine name, e.g. 'MissingItems', 'InvalidMods'. */
   finding: string;
@@ -172,7 +190,11 @@ export interface McpBridgeActions {
   };
   listLoadouts: {
     payload: { classType?: number };
-    result: { loadouts: McpLoadout[] };
+    result: { loadouts: McpLoadoutSummary[] };
+  };
+  getLoadout: {
+    payload: { loadoutId: string };
+    result: { loadout: McpLoadout };
   };
   applyLoadout: {
     payload: { loadoutId: string; storeId: string };

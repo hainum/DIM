@@ -78,7 +78,8 @@ reads if the game state may have changed.
 | `move_item` | Move/equip an item to a character or the vault. |
 | `pull_from_postmaster` | Pull everything pullable from a character's postmaster. |
 | `equip_max_power` | Equip the highest-power gear on a character. |
-| `list_loadouts` | List saved DIM loadouts (optionally filtered by class). |
+| `list_loadouts` | List saved loadouts as compact summaries (optionally filtered by class). |
+| `get_loadout` | Fetch one loadout's full round-trippable JSON (to inspect or edit). |
 | `apply_loadout` | Apply a saved loadout to a character. |
 | `analyze_loadout` | Report loadout problems (missing items, invalid mods, better stats available, …). |
 | `save_loadout` | Create/update a loadout — **writes real user data via DIM Sync.** |
@@ -88,9 +89,9 @@ reads if the game state may have changed.
 | `apply_in_game_loadout` | Equip one of the in-game (Bungie) loadout slots. |
 | `equip_random_loadout` | Equip a random loadout (fun; optionally weapons only). |
 
-The intended "fix a broken loadout" workflow: `analyze_loadout` → read the findings →
-edit the loadout JSON from `list_loadouts` → `save_loadout` → `analyze_loadout` again to
-confirm the findings cleared.
+The intended "fix a broken loadout" workflow: `list_loadouts` to find it → `get_loadout`
+for its full JSON → `analyze_loadout` to read the findings → edit the loadout JSON →
+`save_loadout` → `analyze_loadout` again to confirm the findings cleared.
 
 Item ids are the instance ids returned by `search_items`; for stackable/uninstanced
 items (consumables, mods) pass the definition hash as a string. Class codes: `0` Titan,

@@ -14,6 +14,7 @@ import {
   McpItemDetails,
   McpLoadout,
   McpLoadoutFinding,
+  McpLoadoutSummary,
 } from './interfaces';
 
 /** Machine-stable names for LoadoutFinding — the enum is `const enum` so there's no runtime reverse map. */
@@ -96,6 +97,18 @@ export function serializeStore(state: RootState, store: DimStore): McpCharacter 
 export function serializeLoadout(loadout: Loadout): McpLoadout {
   // Loadout is a strictly-typed superset of the round-trippable McpLoadout shape.
   return structuredClone(loadout) as unknown as McpLoadout;
+}
+
+export function serializeLoadoutSummary(loadout: Loadout): McpLoadoutSummary {
+  return {
+    id: loadout.id,
+    name: loadout.name,
+    classType: loadout.classType,
+    notes: loadout.notes,
+    itemCount: loadout.items.length,
+    equippedCount: loadout.items.filter((item) => item.equip).length,
+    modCount: loadout.parameters?.mods?.length ?? 0,
+  };
 }
 
 export function serializeFindings(findings: LoadoutFinding[]): McpLoadoutFinding[] {
