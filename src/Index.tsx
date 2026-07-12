@@ -13,6 +13,7 @@ import {
   setCssVariableEventListeners,
 } from 'app/css-variables';
 import { loadDimApiData } from 'app/dim-api/actions';
+import { lazyLoadMcp, startMcpConnection } from 'app/mcp/mcp';
 import store from 'app/store/store';
 import { lazyLoadStreamDeck, startStreamDeckConnection } from 'app/stream-deck/stream-deck';
 import { infoLog } from 'app/utils/log';
@@ -74,6 +75,11 @@ const i18nPromise = initi18n();
   if ($featureFlags.elgatoStreamDeck && store.getState().streamDeck.enabled) {
     await lazyLoadStreamDeck();
     store.dispatch(startStreamDeckConnection());
+  }
+
+  if ($featureFlags.mcpBridge) {
+    await lazyLoadMcp();
+    store.dispatch(startMcpConnection());
   }
 
   // Make sure localization is loaded

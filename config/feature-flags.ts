@@ -33,6 +33,8 @@ export function makeFeatureFlags(env: {
     clarityDescriptions: true,
     // Elgato Stream Deck integration
     elgatoStreamDeck: true,
+    // Local MCP bridge so AI agents can drive DIM (dev builds only)
+    mcpBridge: env.dev,
     // Warn when DIM Sync is off and you save some DIM-specific data
     warnNoSync: true,
     // Expose the "Automatically add stat mods" Loadout Optimizer toggle

@@ -48,6 +48,8 @@ export default function csp(
       // Stream Deck Plugin
       featureFlags.elgatoStreamDeck && 'ws://localhost:9120',
       featureFlags.elgatoStreamDeck && 'http://localhost:9120',
+      // Local MCP bridge for AI agents
+      featureFlags.mcpBridge && 'ws://localhost:9130',
       // Game2Give
       featureFlags.issueBanner && 'https://bungiefoundation.donordrive.com',
     ].filter((s) => s !== false),

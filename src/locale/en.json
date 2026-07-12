@@ -973,6 +973,9 @@
     "Error": "Error loading Destiny info database:\n{{error}}\nReload to retry.",
     "Load": "Loading Destiny info database..."
   },
+  "McpBridge": {
+    "Connected": "AI agent bridge connected"
+  },
   "Milestone": {
     "Daily": "Daily Challenge",
     "OneTime": "One Time Challenge",

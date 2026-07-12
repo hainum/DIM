@@ -39,7 +39,7 @@ const autoModSelector = createSelector(
 // It'd be really neat if this one didn't depend on the storeId but
 // unlockedPlugSetItemsSelector and as a result, autoModSelector
 // do need it.
-const autoOptimizationContextSelector = currySelector(
+export const autoOptimizationContextSelector = currySelector(
   createSelector(
     createItemContextSelector,
     unlockedPlugSetItemsSelector.selector,
